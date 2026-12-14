@@ -304,8 +304,8 @@ const T = {
 }
 };
 const EXTRA={
-es:{priv_link:"Leer aviso de privacidad",sending:"Enviando tu solicitud…",send_err:"No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.",retry:"Reintentar",open_chat:"Abrir chat de Diviaggi",close:"Cerrar chat",bubble:"¿Planeas un viaje?"},
-en:{priv_link:"Read privacy notice",sending:"Sending your request…",send_err:"We couldn’t send your request. Check your connection and try again.",retry:"Try again",open_chat:"Open Diviaggi chat",close:"Close chat",bubble:"Planning a trip?"}
+es:{priv_link:"Leer aviso de privacidad",sending:"Enviando tu solicitud…",send_err:"No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.",retry:"Reintentar",open_chat:"Abrir chat de Diviaggi",close:"Cerrar chat",bubble:"¿Planeas un viaje?",cur_q:"¿En qué moneda prefieres indicar tu presupuesto?",cur_MXN:"Pesos mexicanos (MXN)",cur_USD:"Dólares (USD)",cur_EUR:"Euros (EUR)"},
+en:{priv_link:"Read privacy notice",sending:"Sending your request…",send_err:"We couldn’t send your request. Check your connection and try again.",retry:"Try again",open_chat:"Open Diviaggi chat",close:"Close chat",bubble:"Planning a trip?",cur_q:"Which currency would you like to use for your budget?",cur_MXN:"Mexican pesos (MXN)",cur_USD:"US dollars (USD)",cur_EUR:"Euros (EUR)"}
 };
 for(const l in EXTRA) Object.assign(T[l],EXTRA[l]);
 for(const l in T){ ["b1","b2","b3","b4"].forEach(k=>{ T[l][k]=T[l][k].replace(/\d{1,3}(?:[.,\s\u202f]\d{3})*/g, n=>({"800":"{x}","1500":"{y}","3000":"{z}"})[n.replace(/\D/g,"")]??n); }); }
@@ -321,7 +321,7 @@ const CFG = {
   country: (G.country || D.country || "").toUpperCase(),   // el servidor de la landing puede pasar el país por IP
   test: (G.test ?? D.test) === true || (G.test ?? D.test) === "true",
   autoOpen: (G.autoOpen ?? D.autoOpen) === true || (G.autoOpen ?? D.autoOpen) === "true",
-  monedas: { MXN:[15000,30000,60000], USD:[800,1500,3000] }
+  monedas: { MXN:[15000,30000,60000], USD:[800,1500,3000], EUR:[700,1400,2800] }
 };
 const LANGS=[["es","Español"],["en","English"]];
 const LOCALES={es:"es-MX",en:"en-US"};
@@ -361,7 +361,7 @@ function detectLocation(){
   let tz=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch{}
   if(MX_TZ.test(tz)) return {mx:true, metodo:"Zona horaria ("+tz+")"};
   if((navigator.languages||[navigator.language]).some(l=>/^es-MX$/i.test(l))) return {mx:true, metodo:"Idioma del navegador (es-MX)"};
-  return {mx:false, metodo:tz?"Zona horaria ("+tz+")":"Sin datos"};
+  return {mx:false, eu:/^Europe\//.test(tz), metodo:tz?"Zona horaria ("+tz+")":"Sin datos"};
 }
 
 /* ===== UI ===== */
@@ -450,7 +450,7 @@ function checkEmail(v){ const e=v.trim().toLowerCase();
 /* ===== Flujo de conversación ===== */
 async function start(){
   log.innerHTML=""; R={dudas:[]}; meta={tipo:"cotizacion"}; startedAt=Date.now();
-  loc=detectLocation(); currency=loc.mx?"MXN":"USD";
+  loc=detectLocation(); currency=loc.mx?"MXN":(loc.eu?"EUR":"USD");
   await bot("hello","lang_q");
   choices(LANGS.map(([k,label])=>({k,label})), async o=>{ setLang(o.k); await bot("help"); menu(); });
 }
@@ -474,7 +474,10 @@ async function askViajeros(){ await bot("who_q");
   choices(["p_solo","p_couple","p_kids","p_fam","p_friends","p_work"].map(k=>({k})), async o=>{ R.conQuien=o.k;
     if(o.k==="p_solo"||o.k==="p_couple") return askPresupuesto();
     await bot("ppl_q"); if(o.k==="p_kids") await bot("ppl_kids"); ask("ppl_ph",null,v=>{ R.personas=v; askPresupuesto(); }); }); }
-async function askPresupuesto(){ await bot("bud_q"); choices(["b1","b2","b3","b4","b5"].map(k=>({k})), o=>{ R.presupuesto=o.k; askServicios(); }); }
+async function askPresupuesto(){ await bot("cur_q");
+  const order=[currency,...["MXN","USD","EUR"].filter(c=>c!==currency)];
+  choices(order.map(c=>({k:"cur_"+c,c})), o=>{ currency=o.c; askPresupuestoMonto(); }); }
+async function askPresupuestoMonto(){ await bot("bud_q"); choices(["b1","b2","b3","b4","b5"].map(k=>({k})), o=>{ R.presupuesto=o.k; askServicios(); }); }
 async function askServicios(){ await bot("serv_q"); multi(["s_fly","s_hotel","s_transfer","s_tours","s_ins","s_car","s_all"], arr=>{ R.servicios=arr; askHotel(); }); }
 async function askHotel(){ if(!R.servicios.some(s=>s==="s_hotel"||s==="s_all")) return askDecision();
   await bot("hotel_q"); choices(["h1","h2","h3","h4","h5"].map(k=>({k})), o=>{ R.hospedaje=o.k; askDecision(); }); }
