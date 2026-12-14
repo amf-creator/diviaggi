@@ -1,4 +1,4 @@
-/*! Diviaggi Chat v1.1 · widget de calificación de leads (español e inglés) · se instala con un <script> */
+/*! Diviaggi Chat v1.2 · widget de calificación de leads (español e inglés) · se instala con un <script> */
 (function(){
 "use strict";
 const T = {
@@ -94,6 +94,7 @@ const T = {
 "serv_q": "¿Qué servicios quieres incluir? Puedes elegir varios.",
 "s_fly": "Vuelos",
 "s_hotel": "Hotel",
+"s_cruise": "Crucero",
 "s_transfer": "Traslados",
 "s_tours": "Tours y excursiones",
 "s_ins": "Seguro de viaje",
@@ -244,6 +245,7 @@ const T = {
 "serv_q": "Which services would you like to include? You can pick several.",
 "s_fly": "Flights",
 "s_hotel": "Hotel",
+"s_cruise": "Cruise",
 "s_transfer": "Transfers",
 "s_tours": "Tours and excursions",
 "s_ins": "Travel insurance",
@@ -304,8 +306,8 @@ const T = {
 }
 };
 const EXTRA={
-es:{priv_link:"Leer aviso de privacidad",sending:"Enviando tu solicitud…",send_err:"No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.",retry:"Reintentar",open_chat:"Abrir chat de Diviaggi",close:"Cerrar chat",bubble:"¿Planeas un viaje?",cur_q:"¿En qué moneda prefieres indicar tu presupuesto?",cur_MXN:"Pesos mexicanos (MXN)",cur_USD:"Dólares (USD)",cur_EUR:"Euros (EUR)"},
-en:{priv_link:"Read privacy notice",sending:"Sending your request…",send_err:"We couldn’t send your request. Check your connection and try again.",retry:"Try again",open_chat:"Open Diviaggi chat",close:"Close chat",bubble:"Planning a trip?",cur_q:"Which currency would you like to use for your budget?",cur_MXN:"Mexican pesos (MXN)",cur_USD:"US dollars (USD)",cur_EUR:"Euros (EUR)"}
+es:{priv_link:"Leer aviso de privacidad",sending:"Enviando tu solicitud…",send_err:"No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.",retry:"Reintentar",open_chat:"Abrir chat de Diviaggi",close:"Cerrar chat",bubble:"¿Planeas un viaje?",cur_q:"¿En qué moneda prefieres indicar tu presupuesto?",cur_MXN:"Pesos mexicanos (MXN)",cur_USD:"Dólares (USD)",cur_EUR:"Euros (EUR)",back:"↩ Corregir respuesta anterior",edit_tip:"También puedes tocar cualquiera de tus respuestas para cambiarla.",edit_title:"Cambiar esta respuesta",cn_q:"¿De cuántas noches te gustaría el crucero?",cn3:"3 noches",cn4:"4 noches",cn5:"5 noches",cn7:"7 noches",cn8:"Más de 7 noches",cn_flex:"Aún no lo sé",nav_q:"¿Tienes preferencia por alguna naviera? Puedes elegir varias.",nav_none:"Sin preferencia",n_rcl:"Royal Caribbean",n_cel:"Celebrity Cruises",n_sil:"Silversea",n_exp:"Explora Journeys",n_cry:"Crystal",n_fsy:"Four Seasons Yachts",n_qrk:"Quark Expeditions (polar)",n_stc:"Star Clippers (veleros)",n_oth:"Otra naviera"},
+en:{priv_link:"Read privacy notice",sending:"Sending your request…",send_err:"We couldn’t send your request. Check your connection and try again.",retry:"Try again",open_chat:"Open Diviaggi chat",close:"Close chat",bubble:"Planning a trip?",cur_q:"Which currency would you like to use for your budget?",cur_MXN:"Mexican pesos (MXN)",cur_USD:"US dollars (USD)",cur_EUR:"Euros (EUR)",back:"↩ Change previous answer",edit_tip:"You can also tap any of your answers to change it.",edit_title:"Change this answer",cn_q:"How many nights would you like the cruise to be?",cn3:"3 nights",cn4:"4 nights",cn5:"5 nights",cn7:"7 nights",cn8:"More than 7 nights",cn_flex:"Not sure yet",nav_q:"Do you have a preferred cruise line? You can pick several.",nav_none:"No preference",n_rcl:"Royal Caribbean",n_cel:"Celebrity Cruises",n_sil:"Silversea",n_exp:"Explora Journeys",n_cry:"Crystal",n_fsy:"Four Seasons Yachts",n_qrk:"Quark Expeditions (polar)",n_stc:"Star Clippers (sailing ships)",n_oth:"Another cruise line"}
 };
 for(const l in EXTRA) Object.assign(T[l],EXTRA[l]);
 for(const l in T){ ["b1","b2","b3","b4"].forEach(k=>{ T[l][k]=T[l][k].replace(/\d{1,3}(?:[.,\s\u202f]\d{3})*/g, n=>({"800":"{x}","1500":"{y}","3000":"{z}"})[n.replace(/\D/g,"")]??n); }); }
@@ -352,6 +354,7 @@ const ATTR=captureAttribution();
 
 /* ===== Estado ===== */
 let lang="es", currency="USD", loc, R, meta, startedAt, built=false, root, log, zone, panel, launcher;
+let hist=[], gen=0;   // historial de preguntas para poder corregir respuestas
 const fmt=(s,v={})=>s.replace(/\{(\w)\}/g,(_,k)=>v[k]??curVars()[k]??"");
 const t=(k,v)=>fmt(T[lang][k]??T.en[k]??T.es[k]??k,v);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -393,6 +396,9 @@ const CSS=`
 input,select{min-width:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit}
 input{flex:1} input:focus,select:focus{outline:none;border-color:var(--sea)}
 .send{border:0;background:var(--sea);color:var(--sea-ink);border-radius:14px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.user.edit{cursor:pointer}.user.edit::after{content:" ✎";opacity:.75}.user.edit:hover{filter:brightness(1.12)}
+.back{border:0;background:none;color:var(--muted);font:inherit;font-size:.88em;cursor:pointer;align-self:flex-start;padding:2px 4px;text-decoration:underline}
+.tip{color:var(--muted);font-size:.82em;margin:0}
 .hint{color:var(--err);font-size:.88em;margin:0}
 a.priv{color:var(--sea);font-weight:600}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -416,23 +422,35 @@ function open(){ launcher.hidden=true; panel.hidden=false; if(!built){ built=tru
 function close(){ panel.hidden=true; launcher.hidden=false; launcher.focus(); }
 
 function scrollDown(){ log.scrollTop=log.scrollHeight; }
-function addMsg(text,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=text; log.appendChild(d); scrollDown(); }
-async function bot(...keys){ zone.innerHTML="";
+function addMsg(text,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=text; log.appendChild(d); scrollDown(); return d; }
+/* ===== Corregir respuestas: cada pregunta guarda un punto de regreso ===== */
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+function checkpoint(render){ hist.push({render, logLen:log.children.length, R:clone(R), meta:clone(meta), currency, lang}); return hist.length-1; }
+function rewind(i){ const h=hist[i]; if(!h) return; gen++; hist.length=i;
+  R=clone(h.R); meta=clone(h.meta); currency=h.currency; if(lang!==h.lang) setLang(h.lang);
+  while(log.children.length>h.logLen) log.lastChild.remove(); h.render(); }
+function lockEdits(){ hist=[]; log.querySelectorAll(".edit").forEach(d=>{ d.classList.remove("edit"); d.removeAttribute("role"); d.removeAttribute("tabindex"); d.removeAttribute("title"); d.onclick=d.onkeydown=null; }); }
+function addUser(text,i){ const d=addMsg(text,"user"); d.classList.add("edit"); d.setAttribute("role","button"); d.tabIndex=0; d.title=t("edit_title");
+  d.onclick=()=>rewind(i); d.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); rewind(i); } }; }
+function backEl(i){ const f=document.createDocumentFragment(); if(i<1) return f;
+  const b=document.createElement("button"); b.type="button"; b.className="back"; b.textContent=t("back"); b.onclick=()=>rewind(i-1); f.appendChild(b);
+  if(i<=2){ const p=document.createElement("p"); p.className="tip"; p.textContent=t("edit_tip"); f.appendChild(p); } return f; }
+async function bot(...keys){ const g=gen; zone.innerHTML="";
   for(const k of keys){ const text=typeof k==="string"?t(k):t(k[0],k[1]); const ty=document.createElement("div"); ty.className="typing"; ty.textContent=t("typing"); log.appendChild(ty); scrollDown();
-    await wait(Math.min(850,280+text.length*5)); ty.remove(); addMsg(text,"bot"); } }
-function choices(opts,onPick){ zone.innerHTML=""; const c=document.createElement("div"); c.className="chips";
-  opts.forEach(o=>{ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=o.label??t(o.k); b.onclick=()=>{ addMsg(b.textContent,"user"); onPick(o); }; c.appendChild(b); });
-  zone.appendChild(c); c.querySelector("button")?.focus({preventScroll:true}); }
-function multi(keys,onDone){ zone.innerHTML=""; const c=document.createElement("div"); c.className="chips"; const sel=new Set();
-  keys.forEach(k=>{ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t(k); b.setAttribute("aria-pressed","false"); b.onclick=()=>{ sel.has(k)?sel.delete(k):sel.add(k); b.setAttribute("aria-pressed",sel.has(k)); }; c.appendChild(b); });
+    await wait(Math.min(850,280+text.length*5)); ty.remove(); if(g!==gen) return new Promise(()=>{}); addMsg(text,"bot"); } }   // si el cliente corrigió mientras escribía, se detiene
+function choices(opts,onPick){ const i=checkpoint(()=>choices(opts,onPick)); zone.innerHTML=""; const c=document.createElement("div"); c.className="chips";
+  opts.forEach(o=>{ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=o.label??t(o.k); b.onclick=()=>{ addUser(b.textContent,i); onPick(o); }; c.appendChild(b); });
+  zone.append(c,backEl(i)); c.querySelector("button")?.focus({preventScroll:true}); }
+function multi(keys,onDone,pre=[],emptyKey="none"){ const i=checkpoint(()=>multi(keys,onDone,pre,emptyKey)); zone.innerHTML=""; const c=document.createElement("div"); c.className="chips"; const sel=new Set(pre);
+  keys.forEach(k=>{ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t(k); b.setAttribute("aria-pressed",String(sel.has(k))); b.onclick=()=>{ sel.has(k)?sel.delete(k):sel.add(k); b.setAttribute("aria-pressed",sel.has(k)); }; c.appendChild(b); });
   const ok=document.createElement("button"); ok.type="button"; ok.className="chip primary"; ok.textContent=t("done");
-  ok.onclick=()=>{ const arr=keys.filter(k=>sel.has(k)); addMsg(arr.length?arr.map(k=>t(k)).join(", "):t("none"),"user"); onDone(arr); }; zone.append(c,ok); }
+  ok.onclick=()=>{ const arr=keys.filter(k=>sel.has(k)); addUser(arr.length?arr.map(k=>t(k)).join(", "):t(emptyKey),i); onDone(arr); }; zone.append(c,ok,backEl(i)); }
 function hintEl(){ const h=document.createElement("p"); h.className="hint"; h.hidden=true; h.setAttribute("role","alert"); return h; }
-function ask(ph,validate,onOk,type="text"){ zone.innerHTML=""; const row=document.createElement("div"); row.className="row";
+function ask(ph,validate,onOk,type="text"){ const i0=checkpoint(()=>ask(ph,validate,onOk,type)); zone.innerHTML=""; const row=document.createElement("div"); row.className="row";
   const i=document.createElement("input"); i.type=type; i.placeholder=t(ph); i.setAttribute("aria-label",t(ph)); i.maxLength=type==="email"?254:500; if(type==="email") i.autocomplete="email";
   const s=document.createElement("button"); s.type="button"; s.className="send"; s.textContent=t("send"); const h=hintEl();
-  const go=()=>{ const v=i.value.trim(); const err=validate?validate(v):(!v&&t("empty")); if(err){ h.textContent=err; h.hidden=false; i.focus(); return; } addMsg(v,"user"); onOk(v); };
-  s.onclick=go; i.onkeydown=e=>{ if(e.key==="Enter") go(); }; row.append(i,s); zone.append(row,h); i.focus({preventScroll:true}); }
+  const go=()=>{ const v=i.value.trim(); const err=validate?validate(v):(!v&&t("empty")); if(err){ h.textContent=err; h.hidden=false; i.focus(); return; } addUser(v,i0); onOk(v); };
+  s.onclick=go; i.onkeydown=e=>{ if(e.key==="Enter") go(); }; row.append(i,s); zone.append(row,h,backEl(i0)); i.focus({preventScroll:true}); }
 
 /* ===== Validaciones (el servidor vuelve a validar) ===== */
 function validatePhone(country,raw){ let digits=raw.replace(/\D/g,"");
@@ -449,7 +467,7 @@ function checkEmail(v){ const e=v.trim().toLowerCase();
 
 /* ===== Flujo de conversación ===== */
 async function start(){
-  log.innerHTML=""; R={dudas:[]}; meta={tipo:"cotizacion"}; startedAt=Date.now();
+  gen++; hist=[]; log.innerHTML=""; R={dudas:[]}; meta={tipo:"cotizacion"}; startedAt=Date.now();
   loc=detectLocation(); currency=loc.mx?"MXN":(loc.eu?"EUR":"USD");
   await bot("hello","lang_q");
   choices(LANGS.map(([k,label])=>({k,label})), async o=>{ setLang(o.k); await bot("help"); menu(); });
@@ -469,7 +487,7 @@ async function askDestino(){ await bot("dest_q");
     await bot(o.k==="dest_yes"?"dest_where":"dest_which"); ask("dest_ph",null,v=>{ R.destino=v; askOrigen(); }); }); }
 async function askOrigen(){ await bot("orig_q"); ask("orig_ph",null,v=>{ R.ciudadSalida=v; askFechas(); }); }
 async function askFechas(){ await bot("when_q"); choices(["w1","w2","w3","w4","w5"].map(k=>({k})), o=>{ R.cuando=o.k; askDuracion(); }); }
-async function askDuracion(){ await bot("dur_q"); choices(["d1","d2","d3","d4"].map(k=>({k})), o=>{ R.duracion=o.k; askViajeros(); }); }
+async function askDuracion(){ if(R.tipoViaje==="t_cruise") return askNoches(askViajeros); await bot("dur_q"); choices(["d1","d2","d3","d4"].map(k=>({k})), o=>{ R.duracion=o.k; askViajeros(); }); }
 async function askViajeros(){ await bot("who_q");
   choices(["p_solo","p_couple","p_kids","p_fam","p_friends","p_work"].map(k=>({k})), async o=>{ R.conQuien=o.k;
     if(o.k==="p_solo"||o.k==="p_couple") return askPresupuesto();
@@ -478,7 +496,11 @@ async function askPresupuesto(){ await bot("cur_q");
   const order=[currency,...["MXN","USD","EUR"].filter(c=>c!==currency)];
   choices(order.map(c=>({k:"cur_"+c,c})), o=>{ currency=o.c; askPresupuestoMonto(); }); }
 async function askPresupuestoMonto(){ await bot("bud_q"); choices(["b1","b2","b3","b4","b5"].map(k=>({k})), o=>{ R.presupuesto=o.k; askServicios(); }); }
-async function askServicios(){ await bot("serv_q"); multi(["s_fly","s_hotel","s_transfer","s_tours","s_ins","s_car","s_all"], arr=>{ R.servicios=arr; askHotel(); }); }
+async function askServicios(){ await bot("serv_q"); multi(["s_fly","s_hotel","s_cruise","s_transfer","s_tours","s_ins","s_car","s_all"], arr=>{ R.servicios=arr; esCrucero()?askNaviera():askHotel(); }, R.tipoViaje==="t_cruise"?["s_cruise"]:[]); }
+const esCrucero=()=>R.tipoViaje==="t_cruise"||(R.servicios||[]).includes("s_cruise");
+const NAVIERAS=["n_rcl","n_cel","n_sil","n_exp","n_cry","n_fsy","n_qrk","n_stc","n_oth"];
+async function askNaviera(){ await bot("nav_q"); multi(NAVIERAS, arr=>{ R.navieras=arr; R.nochesCrucero?askHotel():askNoches(askHotel); }, [], "nav_none"); }
+async function askNoches(next){ await bot("cn_q"); choices(["cn3","cn4","cn5","cn7","cn8","cn_flex"].map(k=>({k})), o=>{ R.nochesCrucero=o.k; next(); }); }
 async function askHotel(){ if(!R.servicios.some(s=>s==="s_hotel"||s==="s_all")) return askDecision();
   await bot("hotel_q"); choices(["h1","h2","h3","h4","h5"].map(k=>({k})), o=>{ R.hospedaje=o.k; askDecision(); }); }
 async function askDecision(){ await bot("stage_q"); choices(["st1","st2","st3"].map(k=>({k})), o=>{ R.etapa=o.k; askNotas(); }); }
@@ -492,7 +514,8 @@ async function contactFlow(){
 async function askName(){ await bot("name_q");
   ask("name_ph", v=>(v.length<2||v.split(/\s+/).length<2)?t("name_err"):null, v=>{ meta.nombre=v; askPhone(); }); }
 async function askPhone(){
-  await bot(["phone_q",{n:meta.nombre.split(/\s+/)[0]}]);
+  await bot(["phone_q",{n:meta.nombre.split(/\s+/)[0]}]); phoneInput(); }
+function phoneInput(){ const i0=checkpoint(phoneInput);
   zone.innerHTML=""; const row=document.createElement("div"); row.className="row";
   const sel=document.createElement("select"); sel.setAttribute("aria-label",t("country"));
   COUNTRIES.forEach(c=>{ const o=document.createElement("option"); o.value=c.c; o.textContent=c.c==="OT"?`${c.f} +…`:`${c.f} +${c.d}`; sel.appendChild(o); });
@@ -501,8 +524,8 @@ async function askPhone(){
   const setPh=()=>{ i.placeholder=t(sel.value==="OT"?"phone_ph_other":"phone_ph"); i.setAttribute("aria-label",i.placeholder); }; setPh(); sel.onchange=setPh;
   const s=document.createElement("button"); s.type="button"; s.className="send"; s.textContent=t("send"); const h=hintEl();
   const go=()=>{ const country=COUNTRIES.find(c=>c.c===sel.value); const r=validatePhone(country,i.value);
-    if(r.err){ h.textContent=r.err; h.hidden=false; i.focus(); return; } addMsg(r.e164,"user"); meta.telefono=r.e164; meta.pais=country.c; askEmail(); };
-  s.onclick=go; i.onkeydown=e=>{ if(e.key==="Enter") go(); }; row.append(sel,i,s); zone.append(row,h); i.focus({preventScroll:true});
+    if(r.err){ h.textContent=r.err; h.hidden=false; i.focus(); return; } addUser(r.e164,i0); meta.telefono=r.e164; meta.pais=country.c; askEmail(); };
+  s.onclick=go; i.onkeydown=e=>{ if(e.key==="Enter") go(); }; row.append(sel,i,s); zone.append(row,h,backEl(i0)); i.focus({preventScroll:true});
 }
 async function askEmail(){ await bot("email_q");
   ask("email_ph", v=>checkEmail(v).err||null, async v=>{ const r=checkEmail(v);
@@ -517,7 +540,7 @@ async function declined(){ await bot("declined"); choices([{k:"restart"}], start
 
 /* ===== Envío a Supabase ===== */
 async function submit(){
-  zone.innerHTML=""; const s=document.createElement("div"); s.className="typing"; s.textContent=t("sending"); log.appendChild(s); scrollDown();
+  lockEdits(); zone.innerHTML=""; const s=document.createElement("div"); s.className="typing"; s.textContent=t("sending"); log.appendChild(s); scrollDown();
   const payload={ v:1, idioma:lang, moneda:currency, tipo:meta.tipo, ubicacion:{mx:loc.mx, metodo:loc.metodo},
     respuestas:R, contacto:{ nombre:meta.nombre, pais:meta.pais, telefono:meta.telefono, email:meta.email, preferido:meta.preferido, newsletter:!!meta.newsletter, consentimiento:true },
     atribucion:{ utm_source:ATTR.utm_source||"", utm_medium:ATTR.utm_medium||"", utm_campaign:ATTR.utm_campaign||"", utm_content:ATTR.utm_content||"", metodo:ATTR.metodo||"", landing_url:ATTR.landing_url||location.href, referrer:ATTR.referrer||"" },
