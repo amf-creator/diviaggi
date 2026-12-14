@@ -1,4 +1,4 @@
-/*! Diviaggi Chat v1.2 · widget de calificación de leads (español e inglés) · se instala con un <script> */
+/*! Diviaggi Chat v1.3 · widget de calificación de leads (español e inglés) · se instala con un <script> */
 (function(){
 "use strict";
 const T = {
@@ -306,8 +306,8 @@ const T = {
 }
 };
 const EXTRA={
-es:{priv_link:"Leer aviso de privacidad",sending:"Enviando tu solicitud…",send_err:"No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.",retry:"Reintentar",open_chat:"Abrir chat de Diviaggi",close:"Cerrar chat",bubble:"¿Planeas un viaje?",cur_q:"¿En qué moneda prefieres indicar tu presupuesto?",cur_MXN:"Pesos mexicanos (MXN)",cur_USD:"Dólares (USD)",cur_EUR:"Euros (EUR)",back:"↩ Corregir respuesta anterior",edit_tip:"También puedes tocar cualquiera de tus respuestas para cambiarla.",edit_title:"Cambiar esta respuesta",cn_q:"¿De cuántas noches te gustaría el crucero?",cn3:"3 noches",cn4:"4 noches",cn5:"5 noches",cn7:"7 noches",cn8:"Más de 7 noches",cn_flex:"Aún no lo sé",nav_q:"¿Tienes preferencia por alguna naviera? Puedes elegir varias.",nav_none:"Sin preferencia",n_rcl:"Royal Caribbean",n_cel:"Celebrity Cruises",n_msc:"MSC Cruceros",n_ncl:"Norwegian Cruise Line",n_sil:"Silversea",n_exp:"Explora Journeys",n_cry:"Crystal",n_fsy:"Four Seasons Yachts",n_qrk:"Quark Expeditions (polar)",n_stc:"Star Clippers (veleros)",n_oth:"Otra naviera"},
-en:{priv_link:"Read privacy notice",sending:"Sending your request…",send_err:"We couldn’t send your request. Check your connection and try again.",retry:"Try again",open_chat:"Open Diviaggi chat",close:"Close chat",bubble:"Planning a trip?",cur_q:"Which currency would you like to use for your budget?",cur_MXN:"Mexican pesos (MXN)",cur_USD:"US dollars (USD)",cur_EUR:"Euros (EUR)",back:"↩ Change previous answer",edit_tip:"You can also tap any of your answers to change it.",edit_title:"Change this answer",cn_q:"How many nights would you like the cruise to be?",cn3:"3 nights",cn4:"4 nights",cn5:"5 nights",cn7:"7 nights",cn8:"More than 7 nights",cn_flex:"Not sure yet",nav_q:"Do you have a preferred cruise line? You can pick several.",nav_none:"No preference",n_rcl:"Royal Caribbean",n_cel:"Celebrity Cruises",n_msc:"MSC Cruises",n_ncl:"Norwegian Cruise Line",n_sil:"Silversea",n_exp:"Explora Journeys",n_cry:"Crystal",n_fsy:"Four Seasons Yachts",n_qrk:"Quark Expeditions (polar)",n_stc:"Star Clippers (sailing ships)",n_oth:"Another cruise line"}
+es:{priv_link:"Leer aviso de privacidad",sending:"Enviando tu solicitud…",send_err:"No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.",retry:"Reintentar",open_chat:"Abrir chat de Diviaggi",close:"Cerrar chat",bubble:"¿Planeas un viaje?",cur_q:"¿En qué moneda prefieres indicar tu presupuesto?",cur_MXN:"Pesos mexicanos (MXN)",cur_USD:"Dólares (USD)",cur_EUR:"Euros (EUR)",back:"↩ Corregir respuesta anterior",edit_tip:"También puedes tocar cualquiera de tus respuestas para cambiarla.",edit_title:"Cambiar esta respuesta",cn_q:"¿De cuántas noches te gustaría el crucero?",cn3:"3 noches",cn4:"4 noches",cn5:"5 noches",cn7:"7 noches",cn8:"Más de 7 noches",cn_flex:"Aún no lo sé",nav_q:"¿Tienes preferencia por alguna naviera? Puedes elegir varias.",nav_none:"Sin preferencia",n_rcl:"Royal Caribbean",n_cel:"Celebrity Cruises",n_msc:"MSC Cruceros",n_ncl:"Norwegian Cruise Line",n_sil:"Silversea",n_exp:"Explora Journeys",n_cry:"Crystal",n_fsy:"Four Seasons Yachts",n_qrk:"Quark Expeditions (polar)",n_stc:"Star Clippers (veleros)",n_oth:"Otra naviera",fd_q:"¿Ya tienes fechas para tu viaje?",fd_yes:"Sí, tengo fechas",fd_no:"Aún no tengo fechas",fd_pick:"Elige la fecha de ida y la de regreso.",fd_out:"Ida",fd_ret:"Regreso",fd_err_missing:"Elige la fecha de ida y la de regreso.",fd_err_order:"El regreso debe ser después de la ida.",fd_err_past:"La fecha de ida ya pasó.",fd_err_far:"Elige fechas dentro de los próximos 2 años.",fd_err_long:"El viaje no puede durar más de 120 noches.",fd_n1:"1 noche",fd_nn:"{n} noches",fx_q:"¿Qué tan flexibles son esas fechas?",fx0:"Fijas, no se pueden mover",fx3:"Puedo moverme 1 a 3 días",fx7:"Puedo moverme hasta una semana",fxr:"Es un rango: cualquier fecha dentro de él"},
+en:{priv_link:"Read privacy notice",sending:"Sending your request…",send_err:"We couldn’t send your request. Check your connection and try again.",retry:"Try again",open_chat:"Open Diviaggi chat",close:"Close chat",bubble:"Planning a trip?",cur_q:"Which currency would you like to use for your budget?",cur_MXN:"Mexican pesos (MXN)",cur_USD:"US dollars (USD)",cur_EUR:"Euros (EUR)",back:"↩ Change previous answer",edit_tip:"You can also tap any of your answers to change it.",edit_title:"Change this answer",cn_q:"How many nights would you like the cruise to be?",cn3:"3 nights",cn4:"4 nights",cn5:"5 nights",cn7:"7 nights",cn8:"More than 7 nights",cn_flex:"Not sure yet",nav_q:"Do you have a preferred cruise line? You can pick several.",nav_none:"No preference",n_rcl:"Royal Caribbean",n_cel:"Celebrity Cruises",n_msc:"MSC Cruises",n_ncl:"Norwegian Cruise Line",n_sil:"Silversea",n_exp:"Explora Journeys",n_cry:"Crystal",n_fsy:"Four Seasons Yachts",n_qrk:"Quark Expeditions (polar)",n_stc:"Star Clippers (sailing ships)",n_oth:"Another cruise line",fd_q:"Do you already have dates for your trip?",fd_yes:"Yes, I have dates",fd_no:"Not yet",fd_pick:"Choose your departure and return dates.",fd_out:"Departure",fd_ret:"Return",fd_err_missing:"Choose both a departure and a return date.",fd_err_order:"The return date must be after departure.",fd_err_past:"That departure date has already passed.",fd_err_far:"Choose dates within the next 2 years.",fd_err_long:"The trip can’t be longer than 120 nights.",fd_n1:"1 night",fd_nn:"{n} nights",fx_q:"How flexible are those dates?",fx0:"Fixed, they can’t move",fx3:"I can move 1–3 days",fx7:"I can move up to a week",fxr:"It’s a window: any dates within it"}
 };
 for(const l in EXTRA) Object.assign(T[l],EXTRA[l]);
 for(const l in T){ ["b1","b2","b3","b4"].forEach(k=>{ T[l][k]=T[l][k].replace(/\d{1,3}(?:[.,\s\u202f]\d{3})*/g, n=>({"800":"{x}","1500":"{y}","3000":"{z}"})[n.replace(/\D/g,"")]??n); }); }
@@ -398,6 +398,7 @@ input{flex:1} input:focus,select:focus{outline:none;border-color:var(--sea)}
 .send{border:0;background:var(--sea);color:var(--sea-ink);border-radius:14px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
 .user.edit{cursor:pointer}.user.edit::after{content:" ✎";opacity:.75}.user.edit:hover{filter:brightness(1.12)}
 .back{border:0;background:none;color:var(--muted);font:inherit;font-size:.88em;cursor:pointer;align-self:flex-start;padding:2px 4px;text-decoration:underline}
+.dates{display:flex;gap:8px}.dates label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:.85em;color:var(--muted)}.dates input{width:100%;color:var(--ink)}
 .tip{color:var(--muted);font-size:.82em;margin:0}
 .hint{color:var(--err);font-size:.88em;margin:0}
 a.priv{color:var(--sea);font-weight:600}
@@ -486,8 +487,30 @@ async function askDestino(){ await bot("dest_q");
   choices([{k:"dest_yes"},{k:"dest_many"},{k:"dest_no"}], async o=>{ R.destinoModo=o.k; if(o.k==="dest_no") return askOrigen();
     await bot(o.k==="dest_yes"?"dest_where":"dest_which"); ask("dest_ph",null,v=>{ R.destino=v; askOrigen(); }); }); }
 async function askOrigen(){ await bot("orig_q"); ask("orig_ph",null,v=>{ R.ciudadSalida=v; askFechas(); }); }
-async function askFechas(){ await bot("when_q"); choices(["w1","w2","w3","w4","w5"].map(k=>({k})), o=>{ R.cuando=o.k; askDuracion(); }); }
-async function askDuracion(){ if(R.tipoViaje==="t_cruise") return askNoches(askViajeros); await bot("dur_q"); choices(["d1","d2","d3","d4"].map(k=>({k})), o=>{ R.duracion=o.k; askViajeros(); }); }
+async function askFechas(){ await bot("fd_q");
+  choices([{k:"fd_yes"},{k:"fd_no"}], async o=>{ delete R.fechas;
+    if(o.k==="fd_no"){ await bot("when_q"); return choices(["w1","w2","w3","w4","w5"].map(k=>({k})), o=>{ R.cuando=o.k; askDuracion(); }); }
+    await bot("fd_pick"); dateRange(async f=>{ R.fechas=f; R.cuando=cuandoDe(f.salida); await bot("fx_q");
+      choices(["fx0","fx3","fx7","fxr"].map(k=>({k})), x=>{ R.fechas.flex=x.k; askDuracion(); }); }); }); }
+/* ===== Fechas: ida y regreso (AAAA-MM-DD, sin zona horaria) ===== */
+const DAY=864e5, isoHoy=()=>{ const d=new Date(); return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())).toISOString().slice(0,10); };
+const utc=iso=>Date.parse(iso+"T00:00:00Z"), addDays=(iso,n)=>new Date(utc(iso)+n*DAY).toISOString().slice(0,10);
+const noches=f=>Math.round((utc(f.regreso)-utc(f.salida))/DAY);
+function fmtFecha(iso){ try{ return new Intl.DateTimeFormat(LOCALES[lang],{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(utc(iso))); }catch{ return iso; } }
+function cuandoDe(iso){ const d=(utc(iso)-utc(isoHoy()))/DAY; return d<30?"w1":d<90?"w2":d<180?"w3":"w4"; }
+const fechasCierran=()=>!!(R.fechas&&R.fechas.flex&&R.fechas.flex!=="fxr");   // con fechas fijas o casi fijas ya sabemos la duración
+function dateRange(onOk){ const i0=checkpoint(()=>dateRange(onOk)); zone.innerHTML="";
+  const box=document.createElement("div"); box.className="dates"; const hoy=isoHoy(), max=addDays(hoy,730);
+  const mk=k=>{ const l=document.createElement("label"); l.textContent=t(k); const i=document.createElement("input"); i.type="date"; i.min=hoy; i.max=max; l.appendChild(i); box.appendChild(l); return i; };
+  const a=mk("fd_out"), b=mk("fd_ret"); a.onchange=()=>{ if(a.value){ b.min=addDays(a.value,1); if(!b.value||b.value<=a.value) b.value=""; } };
+  const ok=document.createElement("button"); ok.type="button"; ok.className="chip primary"; ok.textContent=t("done"); const h=hintEl();
+  ok.onclick=()=>{ const f={salida:a.value,regreso:b.value}; let err="";
+    if(!f.salida||!f.regreso) err=t("fd_err_missing"); else if(f.salida<hoy) err=t("fd_err_past"); else if(f.regreso>max) err=t("fd_err_far");
+    else if(f.regreso<=f.salida) err=t("fd_err_order"); else if(noches(f)>120) err=t("fd_err_long");
+    if(err){ h.textContent=err; h.hidden=false; return; } const n=noches(f);
+    addUser(`${fmtFecha(f.salida)} → ${fmtFecha(f.regreso)} · ${n===1?t("fd_n1"):t("fd_nn",{n})}`,i0); onOk(f); };
+  zone.append(box,ok,h,backEl(i0)); a.focus({preventScroll:true}); }
+async function askDuracion(){ if(fechasCierran()) return askViajeros(); if(R.tipoViaje==="t_cruise") return askNoches(askViajeros); await bot("dur_q"); choices(["d1","d2","d3","d4"].map(k=>({k})), o=>{ R.duracion=o.k; askViajeros(); }); }
 async function askViajeros(){ await bot("who_q");
   choices(["p_solo","p_couple","p_kids","p_fam","p_friends","p_work"].map(k=>({k})), async o=>{ R.conQuien=o.k;
     if(o.k==="p_solo"||o.k==="p_couple") return askPresupuesto();
@@ -499,7 +522,7 @@ async function askPresupuestoMonto(){ await bot("bud_q"); choices(["b1","b2","b3
 async function askServicios(){ await bot("serv_q"); multi(["s_fly","s_hotel","s_cruise","s_transfer","s_tours","s_ins","s_car","s_all"], arr=>{ R.servicios=arr; esCrucero()?askNaviera():askHotel(); }, R.tipoViaje==="t_cruise"?["s_cruise"]:[]); }
 const esCrucero=()=>R.tipoViaje==="t_cruise"||(R.servicios||[]).includes("s_cruise");
 const NAVIERAS=["n_rcl","n_cel","n_msc","n_ncl","n_sil","n_exp","n_cry","n_fsy","n_qrk","n_stc","n_oth"];
-async function askNaviera(){ await bot("nav_q"); multi(NAVIERAS, arr=>{ R.navieras=arr; R.nochesCrucero?askHotel():askNoches(askHotel); }, [], "nav_none"); }
+async function askNaviera(){ await bot("nav_q"); multi(NAVIERAS, arr=>{ R.navieras=arr; (R.nochesCrucero||fechasCierran())?askHotel():askNoches(askHotel); }, [], "nav_none"); }
 async function askNoches(next){ await bot("cn_q"); choices(["cn3","cn4","cn5","cn7","cn8","cn_flex"].map(k=>({k})), o=>{ R.nochesCrucero=o.k; next(); }); }
 async function askHotel(){ if(!R.servicios.some(s=>s==="s_hotel"||s==="s_all")) return askDecision();
   await bot("hotel_q"); choices(["h1","h2","h3","h4","h5"].map(k=>({k})), o=>{ R.hospedaje=o.k; askDecision(); }); }
